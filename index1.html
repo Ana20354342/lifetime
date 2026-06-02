@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#ffe6ee,#fff5f8);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.container{
+width:90%;
+max-width:900px;
+text-align:center;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.title{
+font-family:'Dancing Script',cursive;
+font-size:4rem;
+color:#ff4f87;
+margin-bottom:20px;
+}
+
+.subtitle{
+font-size:18px;
+line-height:1.8;
+color:#555;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:#ff4f87;
+color:white;
+font-size:17px;
+cursor:pointer;
+margin-top:25px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.gallery{
+display:none;
+}
+
+.photos{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+margin-top:30px;
+}
+
+.photo img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:20px;
+cursor:pointer;
+transition:.4s;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.photo img:hover{
+transform:scale(1.05);
+}
+
+.messagePage{
+display:none;
+}
+
+.messageImg{
+width:280px;
+height:350px;
+object-fit:cover;
+border-radius:20px;
+margin-bottom:25px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.letter{
+font-size:18px;
+line-height:2;
+color:#444;
+white-space:pre-line;
+max-width:700px;
+margin:auto;
+}
+
+.floating{
+position:fixed;
+font-size:30px;
+pointer-events:none;
+animation:fall linear forwards;
+z-index:999;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<!-- WELCOME -->
+
+<div class="card" id="welcome">
+
+<div class="title">Hi Love ❤️</div>
+
+<p class="subtitle">
+I made something special just for you.
+
+Every picture contains my feelings mahal ko,
+and every memory contains a piece of my heart.
+
+Click below.
+</p>
+
+<button onclick="openHeart()">
+Open My Heart ❤️
+</button>
+
+</div>
+
+<!-- GALLERY -->
+
+<div class="card gallery" id="gallery">
+
+<div class="title">Our Memories ❤️</div>
+
+<p>Select a One Mahal ko</p>
+
+<div class="photos">
+
+<div class="photo">
+<img src="photo1.jpg" onclick="showMemory(1)">
+</div>
+
+<div class="photo">
+<img src="photo2.jpg" onclick="showMemory(2)">
+</div>
+
+<div class="photo">
+<img src="photo3.jpg" onclick="showMemory(3)">
+</div>
+
+<div class="photo">
+<img src="photo4.jpg" onclick="showMemory(4)">
+</div>
+
+</div>
+
+</div>
+
+<!-- MESSAGE -->
+
+<div class="card messagePage" id="messagePage">
+
+<img id="memoryImg" class="messageImg">
+
+<div id="letter" class="letter"></div>
+
+<button onclick="backToGallery()">
+Back To Memories ❤️
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const memories = {
+
+1:{
+img:"photo1.jpg",
+msg:`❤️ Corny Ba Mahal? ❤️
+
+Hindi ko alam san ako magiistart ichecherish ko chance na binigay mo ayaw ko gumawa pa 
+ulet ng kakasira naten i want u to know na i will give everything for you love.`
+},
+
+2:{
+img:"photo2.jpg",
+msg:`❤️ Second Baby❤️
+
+Sobrang realization din nag hit saken nag pray ako araw araw para saten
+changing myself on the process maximum effort genuine love and effort .`
+},
+
+3:{
+img:"photo3.jpg",
+msg:`❤️ Third Love ko❤️
+
+I know kase na deserve mo lahat kita ko sacrifice mo the pride of giving me
+a chance and i will prove to you na di sayang yon mahal ikaw ang gusto ko.`
+},
+
+4:{
+img:"photo4.jpg",
+msg:`❤️ Lastly Love❤️
+
+And Last love ikaw ang gusto ko makasama hanggang dulo God as my witness
+how much i wanna take back lahat but i can't all i can do is show you
+that nagbago ako and this time ibibigay ko lahat para sayo. ❤️`
+}
+
+};
+
+function openHeart(){
+
+document.getElementById("welcome").style.display="none";
+document.getElementById("gallery").style.display="block";
+
+document.getElementById("bgMusic").play();
+
+}
+
+function showMemory(id){
+
+document.getElementById("gallery").style.display="none";
+document.getElementById("messagePage").style.display="block";
+
+document.getElementById("memoryImg").src =
+memories[id].img;
+
+document.getElementById("letter").innerText =
+memories[id].msg;
+
+startLoveRain();
+
+}
+
+function backToGallery(){
+
+document.getElementById("messagePage").style.display="none";
+document.getElementById("gallery").style.display="block";
+
+}
+
+function startLoveRain(){
+
+const icons = ["❤️","💖","💕","🌹","✨"];
+
+for(let i=0;i<60;i++){
+
+let item=document.createElement("div");
+
+item.classList.add("floating");
+
+item.innerHTML =
+icons[Math.floor(Math.random()*icons.length)];
+
+item.style.left=Math.random()*100+"vw";
+
+item.style.animationDuration=
+(Math.random()*3+3)+"s";
+
+item.style.fontSize=
+(Math.random()*20+20)+"px";
+
+document.body.appendChild(item);
+
+setTimeout(()=>{
+item.remove();
+},7000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
